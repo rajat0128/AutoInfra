@@ -1,0 +1,30 @@
+
+---
+- name: Configure AutoInfra Web Server
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Update Ubuntu package cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Copy AutoInfra website
+      copy:
+        src: ../website/index.html
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Ensure Nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: yes
